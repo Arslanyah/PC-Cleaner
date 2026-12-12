@@ -3,6 +3,7 @@ import webview
 import os
 
 from backend.system_info import get_disk_info
+from backend.cleaner import scan_temp_files
 
 
 # Python API для Frontend
@@ -10,6 +11,9 @@ class Api:
 
     def get_disk_info(self):
         return get_disk_info()
+
+    def scan_junk(self):
+        return scan_temp_files()
 
 
 # Пути проекта
