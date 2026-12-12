@@ -1,0 +1,380 @@
+
+/* ==============================
+   PC CLEANER - MODERN DARK
+================================ */
+
+:root {
+    --bg-main: #101412;
+    --bg-sidebar: #151b18;
+    --bg-card: #1b2420;
+    --bg-card-hover: #222e27;
+    --green: #28d17c;
+    --green-dark: #1ba765;
+    --text-main: #f0f5f1;
+    --text-muted: #89978e;
+    --border: #29352e;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--bg-main);
+    color: var(--text-main);
+    min-height: 100vh;
+}
+
+.app-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar */
+
+.sidebar {
+    width: 200px;
+    min-width: 200px;
+    background: var(--bg-sidebar);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    padding: 25px 15px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 5px 8px;
+    margin-bottom: 45px;
+}
+
+.logo-icon {
+    color: var(--green);
+    font-size: 27px;
+}
+
+.logo h2 {
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.navigation {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 13px 12px;
+    border-radius: 9px;
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.nav-item span {
+    font-size: 19px;
+}
+
+.nav-item:hover {
+    background: var(--bg-card-hover);
+    color: white;
+}
+
+.nav-item.active {
+    background: rgba(40, 209, 124, 0.12);
+    color: var(--green);
+    font-weight: 600;
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    padding: 12px 5px;
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+/* Status */
+
+.status-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: var(--green);
+    border-radius: 50%;
+    margin-right: 7px;
+}
+
+/* Main Content */
+
+.main-content {
+    flex: 1;
+    padding: 35px 40px;
+    max-width: 1200px;
+}
+
+.top-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+}
+
+.top-header h1 {
+    font-size: 27px;
+    margin-bottom: 6px;
+}
+
+.top-header p,
+.section-heading p {
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+.system-badge {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    padding: 10px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+/* Clean Section */
+
+.clean-section {
+    background: linear-gradient(135deg, #1c2921, #17221b);
+    border: 1px solid #2b4937;
+    border-radius: 16px;
+    padding: 27px;
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.section-heading h2 {
+    font-size: 21px;
+    margin-bottom: 7px;
+}
+
+.scan-button {
+    margin-top: 23px;
+    width: 270px;
+    max-width: 100%;
+    height: 58px;
+    border: none;
+    border-radius: 10px;
+    background: var(--green);
+    color: #092416;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.scan-button:hover {
+    background: #43e493;
+    transform: translateY(-2px);
+    box-shadow: 0 7px 25px rgba(40, 209, 124, 0.2);
+}
+
+.scan-button:active {
+    transform: scale(0.98);
+}
+
+.scan-icon {
+    font-size: 21px;
+    margin-right: 8px;
+}
+
+.scan-description {
+    margin-top: 14px;
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+/* Categories */
+
+.categories-section {
+    margin-bottom: 28px;
+}
+
+.categories-section h2,
+.disk-section h2 {
+    font-size: 17px;
+    margin-bottom: 15px;
+}
+
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.category-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    transition: 0.2s;
+}
+
+.category-card:hover {
+    background: var(--bg-card-hover);
+    border-color: #3a5745;
+}
+
+.category-icon {
+    color: var(--green);
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+.category-card h3 {
+    font-size: 15px;
+    margin-bottom: 6px;
+}
+
+.category-card p {
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+.category-size {
+    display: block;
+    color: var(--green);
+    font-size: 13px;
+    font-weight: 600;
+    margin-top: 17px;
+}
+
+/* Disk Space */
+
+.disk-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.disk-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+.disk-header strong {
+    font-size: 14px;
+}
+
+.disk-icon {
+    color: var(--green);
+    margin-right: 9px;
+}
+
+.disk-status {
+    color: var(--green);
+    font-size: 11px;
+    background: rgba(40, 209, 124, 0.1);
+    padding: 6px 10px;
+    border-radius: 20px;
+}
+
+.disk-info {
+    display: flex;
+    gap: 60px;
+    margin-bottom: 16px;
+}
+
+.disk-info div {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.disk-info span {
+    color: var(--text-muted);
+    font-size: 11px;
+}
+
+.disk-info strong {
+    font-size: 17px;
+}
+
+.disk-progress {
+    height: 8px;
+    background: #303b34;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.disk-progress-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--green);
+    border-radius: 10px;
+    transition: width 0.4s;
+}
+
+.disk-note {
+    color: var(--text-muted);
+    font-size: 11px;
+    margin-top: 12px;
+}
+
+/* Responsive */
+
+@media (max-width: 700px) {
+    .sidebar {
+        width: 65px;
+        min-width: 65px;
+        padding: 20px 8px;
+    }
+
+    .logo h2,
+    .nav-item:not(.active) {
+        font-size: 0;
+    }
+
+    .logo {
+        justify-content: center;
+    }
+
+    .logo h2 {
+        display: none;
+    }
+
+    .nav-item {
+        justify-content: center;
+        gap: 0;
+    }
+
+    .nav-item span {
+        font-size: 20px;
+    }
+
+    .sidebar-footer {
+        font-size: 0;
+    }
+
+    .main-content {
+        padding: 22px 15px;
+    }
+
+    .category-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .disk-info {
+        gap: 25px;
+    }
+}

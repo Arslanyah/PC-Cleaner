@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PC Cleaner</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <span class="logo-icon">✦</span>
+                <h2>PC Cleaner</h2>
+            </div>
+
+            <nav class="navigation">
+                <a href="#" class="nav-item active">
+                    <span>⌂</span> Dashboard
+                </a>
+
+                <a href="#" class="nav-item">
+                    <span>✧</span> Junk Cleaner
+                </a>
+
+                <a href="#" class="nav-item">
+                    <span>▤</span> Disk Space
+                </a>
+
+                <a href="#" class="nav-item">
+                    <span>⚙</span> Settings
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <span class="status-dot"></span>
+                System Ready
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <header class="top-header">
+                <div>
+                    <h1>Dashboard</h1>
+                    <p>Keep your PC clean and optimized.</p>
+                </div>
+                <div class="system-badge">
+                    <span class="status-dot"></span>
+                    Windows 11
+                </div>
+            </header>
+
+            <!-- Clean PC -->
+            <section class="clean-section">
+                <div class="section-heading">
+                    <h2>Clean your PC</h2>
+                    <p>Find and remove unnecessary files.</p>
+                </div>
+
+                <button class="scan-button" id="scanButton">
+                    <span class="scan-icon">⌕</span>
+                    SCAN FOR JUNK
+                </button>
+
+                <p class="scan-description">
+                    Scan your computer for temporary and unnecessary files.
+                </p>
+            </section>
+
+            <!-- Cleaning Categories -->
+            <section class="categories-section">
+                <h2>Cleaning Categories</h2>
+
+                <div class="category-grid">
+
+                    <div class="category-card">
+                        <div class="category-icon">▤</div>
+                        <h3>Temporary Files</h3>
+                        <p>Temporary system files</p>
+                        <span class="category-size" id="tempSize">
+                            Not scanned
+                        </span>
+                    </div>
+
+                    <div class="category-card">
+                        <div class="category-icon">♲</div>
+                        <h3>Recycle Bin</h3>
+                        <p>Deleted files</p>
+                        <span class="category-size" id="recycleSize">
+                            Not scanned
+                        </span>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- Disk Space -->
+            <section class="disk-section">
+                <h2>Free Disk Space</h2>
+
+                <div class="disk-card">
+                    <div class="disk-header">
+                        <div>
+                            <span class="disk-icon">▰</span>
+                            <strong>Local Disk (C:)</strong>
+                        </div>
+                        <span class="disk-status">System Drive</span>
+                    </div>
+
+                    <div class="disk-info">
+                        <div>
+                            <span>Free Space</span>
+                            <strong id="freeSpace">Loading...</strong>
+                        </div>
+
+                        <div>
+                            <span>Total Space</span>
+                            <strong id="totalSpace">Loading...</strong>
+                        </div>
+                    </div>
+
+                    <div class="disk-progress">
+                        <div class="disk-progress-fill" id="diskProgress"></div>
+                    </div>
+
+                    <p class="disk-note" id="usedSpace">
+                        Disk information will appear here.
+                    </p>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
