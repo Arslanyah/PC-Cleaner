@@ -26,7 +26,6 @@ document.addEventListener("DOMContentLoaded", () => {
         recycleSize.textContent = "Scanning...";
 
         try {
-            // Python integration will be added later.
             if (window.pywebview && window.pywebview.api) {
                 const result = await window.pywebview.api.scan_junk();
 
@@ -55,21 +54,17 @@ document.addEventListener("DOMContentLoaded", () => {
     async function loadDiskInformation() {
 
         try {
-            if (window.pywebview && window.pywebview.api) {
+            const disk = await window.pywebview.api.get_disk_info();
 
-                const disk = await window.pywebview.api.get_disk_info();
-
-                freeSpace.textContent = disk.free;
-                totalSpace.textContent = disk.total;
-                usedSpace.textContent = "Used: " + disk.used;
-
-                diskProgress.style.width = disk.used_percent + "%";
-
-            } else {
-                freeSpace.textContent = "Waiting for Python";
-                totalSpace.textContent = "Waiting for Python";
-                usedSpace.textContent = "Backend not connected";
+            if (disk.error) {
+                throw new Error(disk.error);
             }
+
+            freeSpace.textContent = disk.free + " GB";
+            totalSpace.textContent = disk.total + " GB";
+            usedSpace.textContent = "Used: " + disk.used + " GB";
+
+            diskProgress.style.width = disk.used_percent + "%";
 
         } catch (error) {
             console.error("Disk information error:", error);
@@ -81,8 +76,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
     }
 
-    // Initial load
+    // Wait for PyWebView API
 
-    loadDiskInformation();
+    window.addEventListener("pywebviewready", () => {
+        loadDiskInformation();
+    });
 
 });

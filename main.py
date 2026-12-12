@@ -2,9 +2,24 @@
 import webview
 import os
 
-# Путь к Frontend
+from backend.system_info import get_disk_info
+
+
+# Python API для Frontend
+class Api:
+
+    def get_disk_info(self):
+        return get_disk_info()
+
+
+# Пути проекта
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 HTML_PATH = os.path.join(BASE_DIR, "frontend", "index.html")
+
+
+# Создание API
+api = Api()
+
 
 # Создание окна приложения
 window = webview.create_window(
@@ -14,10 +29,11 @@ window = webview.create_window(
     height=750,
     min_size=(900, 600),
     resizable=True,
-    background_color="#101412"
+    background_color="#101412",
+    js_api=api
 )
+
 
 # Запуск приложения
 if __name__ == "__main__":
     webview.start(debug=False)
-
